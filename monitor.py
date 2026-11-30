@@ -147,8 +147,12 @@ def get_system_info():
 
 def get_health_status(cpu, memory, disk):
     """
-    Determine overall health status.
+    Determine overall health status safely.
     """
+
+    cpu = cpu if cpu is not None else 0
+    memory = memory if memory is not None else 0
+    disk = disk if disk is not None else 0
 
     if cpu >= 90 or memory >= 90 or disk >= 95:
         return "CRITICAL"
@@ -164,11 +168,19 @@ def collect_metrics():
     Main function used by Streamlit dashboard.
     """
 
-    cpu = get_cpu_usage()
+    cpu = get_cpu_usage() or 0
 
-    memory_info = get_memory_info()
+memory_info = get_memory_info() or {
+    "memory_percent": 0,
+    "available_memory_gb": 0,
+    "total_memory_gb": 0
+}
 
-    disk_info = get_disk_info()
+disk_info = get_disk_info() or {
+    "disk_percent": 0,
+    "free_disk_gb": 0,
+    "total_disk_gb": 0
+}
 
     health_status = get_health_status(
         cpu,

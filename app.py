@@ -113,6 +113,9 @@ except Exception as e:
     )
 
     st.stop()
+    metrics["cpu_percent"] = metrics.get("cpu_percent") or 0
+    metrics["memory_percent"] = metrics.get("memory_percent") or 0
+    metrics["disk_percent"] = metrics.get("disk_percent") or 0
 
 # =====================================================
 # STORE TREND HISTORY

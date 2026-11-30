@@ -1,5 +1,11 @@
 # ☁️ Cloud Infrastructure Health Monitoring Dashboard
 
+🌐 Live Demo
+🔗 https://cloud-health-monitor.streamlit.app/
+
+📂 GitHub Repository
+🔗 https://github.com/pragnap04/cloud-health-monitor
+
 A real-time infrastructure health monitoring dashboard built using **Python, Streamlit, Plotly, and psutil**.
 
 This project monitors system performance by collecting and visualising CPU utilisation, memory usage, disk utilisation, and system uptime. It also features configurable alert thresholds, automated warnings, and downloadable health reports.
@@ -14,12 +20,14 @@ The application demonstrates monitoring and alerting workflows commonly used in 
 - Monitor disk utilisation.
 - Display available system memory.
 - Track system uptime.
+- View overall health status
 
 ### 2. Interactive Monitoring Dashboard
 - Display system performance through metric cards.
-- Visualise resource utilisation using interactive charts.
-- Automatically refresh monitoring information.
+- Visualise resource utilisation using interactive Plotly charts.
+- Automatically refresh historical monitoring trends
 - View current system health status.
+
 
 ### 3. Alert Management
 - Configure custom CPU, memory, and disk usage thresholds.
@@ -71,7 +79,7 @@ Make sure you have the following installed:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <https://github.com/pragnap04/cloud-health-monitor>
+git clone https://github.com/pragnap04/cloud-health-monitor.git
 ```
 
 ### Step 2: Navigate to the Project Directory
@@ -103,12 +111,25 @@ pip install -r requirements.txt
 ```bash
 streamlit run app.py
 ```
-
-The dashboard will open automatically in your browser.
-
-If it doesn't, open:
-
-`http://localhost:8501`
+### Create Virtual Environment
+```bash
+python -m venv venv
+```
+### Windows
+```bash
+venv\Scripts\activate
+```
+### Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+### Run Application
+```bash
+streamlit run app.py
+```
+### Application will start at:
+```plain text
+http://localhost:8501
 
 ## 📊 Monitoring Metrics
 

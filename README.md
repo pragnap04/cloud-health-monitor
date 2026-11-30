@@ -71,7 +71,7 @@ Make sure you have the following installed:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone <https://github.com/pragnap04/cloud-health-monitor>
 ```
 
 ### Step 2: Navigate to the Project Directory
@@ -134,6 +134,18 @@ Its monitoring concepts are comparable to services provided by:
 
 The current implementation monitors the local machine. It serves as a practical demonstration of infrastructure monitoring concepts rather than a direct integration with these cloud platforms.
 
+## ☁️ Cloud Monitoring Concepts
+
+This project demonstrates the following infrastructure monitoring and cloud operations concepts:
+
+- **CPU Monitoring:** Tracking processor utilisation and identifying abnormal resource consumption.
+- **Memory Monitoring:** Monitoring RAM utilisation and available memory.
+- **Disk Monitoring:** Tracking disk space utilisation to identify storage-related issues.
+- **Threshold-Based Alerting:** Configuring resource usage thresholds to generate warnings and critical alerts.
+- **Infrastructure Observability:** Analysing system performance metrics to understand infrastructure health.
+- **Health Reporting:** Generating system health summaries and identifying potential performance issues.
+- **Monitoring Dashboards:** Visualising infrastructure metrics through interactive dashboards and charts.
+
 ## 🎯 Learning Outcomes
 
 Through this project, I gained practical exposure to:
@@ -158,4 +170,4 @@ Through this project, I gained practical exposure to:
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star!
+

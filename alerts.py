@@ -7,15 +7,21 @@ Cloud Infrastructure Health Monitor
 
 from datetime import datetime
 
-
-# Store alert history in memory
 alert_history = []
 
 
-def evaluate_metric(metric_name, value, warning_threshold, critical_threshold):
+def evaluate_metric(
+    metric_name,
+    value,
+    warning_threshold,
+    critical_threshold
+):
     """
     Evaluate a single metric.
     """
+
+    if value is None:
+        return "NORMAL"
 
     if value >= critical_threshold:
         return "CRITICAL"
@@ -33,9 +39,6 @@ def generate_alerts(
         cpu_threshold=70,
         memory_threshold=70,
         disk_threshold=80):
-    """
-    Generate alerts based on thresholds.
-    """
 
     alerts = []
 
@@ -86,36 +89,37 @@ def generate_alerts(
 
 
 def get_alert_history():
-    """
-    Return all previous alerts.
-    """
 
     return alert_history
 
 
-def generate_recommendations(cpu, memory, disk):
-    """
-    Generate recommendations.
-    """
+def generate_recommendations(
+        cpu,
+        memory,
+        disk):
 
     recommendations = []
 
-    if cpu >= 70:
+    if cpu is not None and cpu >= 70:
+
         recommendations.append(
             "Check Task Manager for CPU intensive processes."
         )
 
-    if memory >= 70:
+    if memory is not None and memory >= 70:
+
         recommendations.append(
             "Close unused applications to reduce memory usage."
         )
 
-    if disk >= 80:
+    if disk is not None and disk >= 80:
+
         recommendations.append(
             "Delete unnecessary files and clear temporary data."
         )
 
     if not recommendations:
+
         recommendations.append(
             "System resources are operating normally."
         )
@@ -124,9 +128,6 @@ def generate_recommendations(cpu, memory, disk):
 
 
 def generate_health_report(metrics):
-    """
-    Generate downloadable report.
-    """
 
     recommendations = generate_recommendations(
         metrics["cpu_percent"],
